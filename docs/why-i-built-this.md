@@ -46,7 +46,7 @@ and for printing proformas, then for the packing list and the commercial invoice
 of the documents of each deal. A full order cycle, from the first price to the last shipping paper, has
 been completed on it three times: three real orders, taken and carried through while working with it.
 We are a two-person trading company. Both of us run our orders on this system, and I am the one who
-builds it. My partner at the desk uses it every bit as much as I do, and is happy with it.
+builds it. My colleague uses it as much as I do, and is happy with it.
 
 To be exact about where things stand: that track record belongs to the in-house system, not to the code
 in this repository. tacir-erp is the open version, written fresh, and it is not yet the system that runs

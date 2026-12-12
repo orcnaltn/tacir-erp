@@ -1,0 +1,37 @@
+{
+  "number": "PI-310127",
+  "date": "2027-01-31",
+  "validUntil": "2027-02-07",
+  "currency": "USD",
+  "seller": {
+    "name": "Example Metals Ltd.",
+    "address": "1 Sample Street, Example City",
+    "country": "Exampleland",
+    "taxId": "0000000000",
+    "email": "sales@example.com"
+  },
+  "buyer": {
+    "name": "Sample Fabrication Co.",
+    "address": "99 Demo Avenue, Testville",
+    "country": "Demoland"
+  },
+  "lines": [
+    { "description": "Stainless steel coil 304 2B, 1.5 x 1250 mm, mill edge", "quantity": 25, "unit": "MT", "unitPrice": 2060 },
+    { "description": "Stainless steel coil 430 BA, 0.6 x 1250 mm, PE film", "quantity": 10.5, "unit": "MT", "unitPrice": 1145.5 }
+  ],
+  "charges": [{ "label": "Export documents", "amount": 150 }],
+  "terms": {
+    "incoterm": "CIF Example Port",
+    "payment": "30% advance, 70% before loading",
+    "delivery": "45 days after advance payment",
+    "origin": "Exampleland",
+    "tolerance": "+/- 10%"
+  },
+  "bank": {
+    "beneficiary": "Example Metals Ltd.",
+    "bank": "Example Bank",
+    "iban": "XX00 0000 0000 0000 0000 00",
+    "swift": "EXAMPLEXX"
+  },
+  "notes": "All names, prices and bank details in this file are made up."
+}

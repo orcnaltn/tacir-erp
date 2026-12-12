@@ -1,0 +1,12 @@
+{
+  "name": "metal-proforma",
+  "version": "0.1.0",
+  "description": "Price flat metal products from a base price plus a surcharge table, and print a proforma invoice. No dependencies.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "bin": { "metal-proforma": "bin/cli.js" },
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["stainless-steel", "aluminium", "metal", "pricing", "quote", "proforma", "invoice", "erp"],
+  "files": ["src", "bin", "examples", "README.md", "LICENSE"]
+}

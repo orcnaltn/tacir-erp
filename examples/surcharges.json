@@ -1,0 +1,36 @@
+{
+  "currency": "USD",
+  "unit": "MT",
+  "standardWidths": [1000, 1250, 1500],
+  "products": {
+    "304_2B": {
+      "base": "304",
+      "bands": [
+        { "over": 0.3, "upTo": 0.5, "extra": 120 },
+        { "over": 0.5, "upTo": 0.8, "extra": 70 },
+        { "over": 0.8, "upTo": 1.2, "extra": 30 },
+        { "over": 1.2, "upTo": 3.0, "extra": 0 }
+      ],
+      "widthExtras": { "1000": 15 }
+    },
+    "304_BA": {
+      "base": "304",
+      "bands": [
+        { "over": 0.3, "upTo": 0.6, "extra": 190 },
+        { "over": 0.6, "upTo": 1.5, "extra": 140 }
+      ],
+      "widthExtras": { "1000": 15 }
+    },
+    "430_BA": {
+      "base": "430",
+      "bands": [
+        { "over": 0.3, "upTo": 0.6, "extra": 90 },
+        { "over": 0.6, "upTo": 1.5, "extra": 50 }
+      ]
+    }
+  },
+  "options": {
+    "slit": { "label": "Slit edge", "extra": 20 },
+    "pe-film": { "label": "PE film", "extra": 25 }
+  }
+}

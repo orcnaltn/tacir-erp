@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes are listed here. Versions follow [semantic versioning](https://semver.org);
+before 1.0, a minor version may change function signatures.
+
+## Unreleased
+
+Nothing yet.
+
+## 0.2.0 (2026-12-12)
+
+Added
+- Quote history: `createQuote`, `reviseQuote`, `setStatus`, `expireQuotes`, `listQuotes`, `getQuote`.
+  Quotes keep their number across revisions; a quote cannot be accepted after its valid-until date.
+- Customers and suppliers: `addParty`, `updateParty`, `findParties`, `getParty`.
+- Stock in lots with goods in transit: `addLot`, `moveLot`, `reserve`, `release`, `availability`, `valuation`.
+- Packing list: `buildPackingList`, `renderPackingListHtml`.
+- Commercial invoice: `renderHtml(quote, { kind: 'invoice' })`.
+- Document languages: English and Turkish, `renderHtml(quote, { lang: 'tr' })`.
+- Currency conversion from a supplied rate sheet: `convert`, `rate`.
+- Incoterms 2020 as data: `parseIncoterm`, `sellerDuties`.
+- JSON file storage with write-then-rename: `openStore`.
+- Command line: `quote`, `party`, `stock`, `invoice`, `packing-list`, `convert`, `incoterm`.
+- Documentation: getting started, data formats, reference, architecture, vision, roadmap, FAQ.
+- Contributing guide, code of conduct, security policy, issue and pull request templates.
+
+Changed
+- `renderHtml` takes an options object as its second argument.
+- The quote object accepts an optional `reference`.
+
+## 0.1.0 (2026-12-12)
+
+First public version.
+- Pricing from a surcharge table: `priceItem`.
+- Proforma invoice as self-contained HTML: `buildProforma`, `renderHtml`, `nextNumber`.
+- Command line: `price`, `proforma`.

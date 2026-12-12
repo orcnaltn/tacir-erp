@@ -1,0 +1,6 @@
+{
+  "date": "2027-01-31",
+  "base": "USD",
+  "rates": { "EUR": 0.9, "TRY": 40, "CNY": 7 },
+  "note": "Made-up round numbers for the examples. Not real exchange rates."
+}

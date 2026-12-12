@@ -1,3 +1,4 @@
 node_modules/
-proforma.html
-*.pdf
+tacir-data/
+*.tmp
+.DS_Store

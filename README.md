@@ -1,109 +1,205 @@
 # tacir-erp
 
-An open-source ERP for small trading companies: the ones that buy in one country, sell in another,
-and run the whole business from spreadsheets and hand-typed proformas.
+[![test](https://github.com/orcnaltn/tacir-erp/actions/workflows/test.yml/badge.svg)](https://github.com/orcnaltn/tacir-erp/actions/workflows/test.yml)
+![license: MIT](https://img.shields.io/badge/license-MIT-blue)
+![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
+![node >= 18](https://img.shields.io/badge/node-%3E%3D18-informational)
 
-*Tacir* is the Turkish word for merchant.
+**An open-source ERP for small trading companies**: the ones that buy in one country, sell in another,
+and run the whole business from spreadsheets, chat messages and hand-typed proformas.
 
-**Status: early.** The first module works today: pricing from a surcharge table, and the proforma invoice.
-The rest of the roadmap below is being built in the open.
+*Tacir* (pronounced *tah-jeer*) is the Turkish word for merchant.
 
-## Why
+> **Status: early, and honest about it.** The project started in December 2026. The core described under
+> [What works today](#what-works-today) is written, tested and usable from the command line or as a library.
+> Everything under [Roadmap](#roadmap) is planned, not built. There is no web screen yet.
 
-A small trading company quotes from a base price that moves every day, a surcharge sheet from the supplier,
-freight, and a margin. Then someone types a proforma by hand. One wrong cell and the quote is wrong.
+---
 
-General ERPs are built for factories and shops. They do not know what a thickness band, an Incoterm
-or a "valid until" date on a quote is, and the trade-specific ones are closed and priced for large companies.
-tacir-erp starts from the trader's desk: quote, proforma, stock on the way, shipment.
+## Why this exists
+
+A small trading company lives on four questions:
+
+1. **What do I quote?** A base price that moves every day, a surcharge sheet from the supplier, freight, margin.
+2. **What did I already quote, to whom, and is it still valid?**
+3. **What can I actually promise?** Some goods are in the warehouse, some are on a ship, some are already promised.
+4. **Where are the papers?** Proforma, commercial invoice, packing list, all saying the same thing.
+
+General ERPs are built for factories and shops. They do not know what a thickness band, an Incoterm,
+a "valid until" date or a lot on the water is. The trade-specific ones are closed and priced for large companies.
+So the small trader stays in spreadsheets, where one wrong cell makes a wrong quote and nobody notices
+that the same 20 tons were promised to two customers.
+
+tacir-erp starts from the trader's desk and works outward: **quote, proforma, stock on the way, shipment.**
 
 ## What works today
 
-**Price per unit = base price + surcharges from a table + freight, then your markup.**
+| Module | What it does | Code |
+| --- | --- | --- |
+| **Pricing** | Price = base + surcharges from your own table + freight, then markup. Shows every step of the sum. Never guesses: anything missing from your table is an error, not a price. | [`src/pricing.js`](src/pricing.js) |
+| **Proforma invoice** | One self-contained HTML page (no scripts, no remote files) that prints to PDF from any browser. Numbers never repeat. | [`src/proforma.js`](src/proforma.js) |
+| **Quote history** | Every quote keeps its number for life. Editing makes a new revision and keeps the old one. Draft, sent, accepted, rejected, expired. A quote cannot be accepted after its valid-until date. | [`src/quotes.js`](src/quotes.js) |
+| **Customers and suppliers** | A clean list with ids, duplicate protection and exact-match lookup before a name goes on a document. | [`src/parties.js`](src/parties.js) |
+| **Stock, including goods on the water** | Lots move ordered, in transit, in stock. Reservations take warehouse first, then the ship that arrives soonest. Nothing is promised twice. | [`src/stock.js`](src/stock.js) |
+| **Commercial invoice and packing list** | Same page style as the proforma. The packing list adds up packages, net and gross weight and refuses impossible weights. | [`src/packing.js`](src/packing.js) |
+| **Currencies** | Conversion from a rate sheet *you* supply and date. No silent rate lookups. | [`src/currency.js`](src/currency.js) |
+| **Incoterms 2020** | All eleven rules as data: checks the delivery term on a quote and lists what the seller has to arrange. | [`src/incoterms.js`](src/incoterms.js) |
+| **Document languages** | English and Turkish today. A language is one object in one file. | [`src/i18n.js`](src/i18n.js) |
+| **Your data, your files** | Everything is stored as readable JSON in a folder you choose. Back it up, diff it, leave any time. | [`src/store.js`](src/store.js) |
 
-- The surcharge table is a plain JSON file you own: bands, size extras, options.
-  The example prices stainless steel coil, but the table can describe any product priced as "base plus extras".
-- Sizes round to the nearest standard size. A tie goes to the larger one.
-- It never guesses. A size, product or option that is not in your table gives a clear error, not a price.
-- Money is added in whole cents, so totals have no rounding dust.
-- The proforma is one self-contained HTML page (no scripts, no remote files). Open it and choose Print > Save as PDF.
-- Proforma numbers never repeat.
-- No dependencies. Runs anywhere Node.js 18+ runs.
+No dependencies. Runs anywhere Node.js 18+ runs. 42 tests, run on Node 18, 20 and 22 on every push.
 
-All names, prices and bank details in `examples/` are made up.
+All names, prices, weights, rates and bank details in `examples/` and `docs/samples/` are made up.
 
-## Try it
+## A trading day in two minutes
 
 ```sh
 git clone https://github.com/orcnaltn/tacir-erp
 cd tacir-erp
-
-node bin/cli.js price examples/surcharges.json examples/bases.json \
-  --grade 304 --surface 2B --thickness 1.5 --width 1250 --markup-percent 3
-
-node bin/cli.js proforma examples/quote.json -o proforma.html
+npm link        # optional: gives you the `tacir` command. Or use `node bin/cli.js` instead.
 ```
 
-```
-Base 304                    2000.00
-Cost                        2000.00
-Price                       2060.00 USD/MT
+**Price it.** Every step of the sum is shown, so you can explain the number to a customer.
+
+```text
+$ tacir price examples/surcharges.json examples/bases.json --grade 430 --surface BA --thickness 0.6 --width 1250 --option pe-film --freight 40 --markup-percent 3
+Base 430                    1000.00
+Thickness 0.6 mm              90.00
+PE film                       25.00
+Freight                       40.00
+Cost                        1155.00
+Price                       1189.65 USD/MT
 ```
 
-## Use it in code
+**Record what you have and what is coming.**
+
+```text
+$ tacir stock add --sku SS304-2B-1.5 --quantity 20 --status in_stock --cost 1900
+$ tacir stock add --sku SS304-2B-1.5 --quantity 25 --status in_transit --eta 2027-02-15 --cost 1870
+$ tacir stock add --sku SS304-2B-1.5 --quantity 100
+```
+
+**Save the quote, send it, and promise the goods.**
+
+```text
+$ tacir quote new examples/quote.json --date 2027-01-31
+Saved PI-310127 as a draft.
+$ tacir quote send PI-310127 --date 2027-01-31
+PI-310127 is sent.
+
+$ tacir stock reserve --sku SS304-2B-1.5 --quantity 25 --ref PI-310127
+LOT     QUANTITY  STATUS      ETA
+L-0001  20        in_stock    -
+L-0002  5         in_transit  2027-02-15
+
+$ tacir stock status
+SKU           UNIT  IN STOCK  ON THE WATER  ORDERED  RESERVED  AVAILABLE  NEXT ETA
+SS304-2B-1.5  MT    20        25            100      25        20         2027-02-15
+```
+
+**The system holds the line when a person would not.**
+
+```text
+$ tacir quote accept PI-310127 --date 2027-02-10
+Quote PI-310127 was valid until 2027-02-07. Revise it before accepting.
+```
+
+**Print the papers.** Open the HTML in a browser and choose Print > Save as PDF.
+
+```sh
+tacir quote show PI-310127 -o proforma.html
+tacir quote show PI-310127 --lang tr -o proforma.tr.html
+tacir invoice examples/quote.json -o invoice.html
+tacir packing-list examples/packing-list.json -o packing-list.html
+```
+
+Ready-made samples: [proforma](docs/samples/proforma.html), [proforma in Turkish](docs/samples/proforma.tr.html),
+[commercial invoice](docs/samples/commercial-invoice.html), [packing list](docs/samples/packing-list.html),
+and the [full session above](docs/samples/session.txt). (GitHub shows HTML files as source; download one and open it to see the page.)
+
+## Use it as a library
+
+Everything the command line does is a plain function. Functions do not read files, the clock or the network;
+they take objects and return new objects.
 
 ```js
-const { priceItem, buildProforma, renderHtml, nextNumber } = require('tacir-erp');
+const tacir = require('tacir-erp');
 
-const result = priceItem(
+// 1. Price
+const result = tacir.priceItem(
   { grade: '430', surface: 'BA', thickness: 0.6, width: 1250, options: ['pe-film'], freightPerTon: 40 },
   { '304': 2000, '430': 1000 },          // today's base prices
   require('./examples/surcharges.json'), // your surcharge table
   { markupPercent: 3 }
 );
-// result.lines  -> every step of the sum, for showing your work
-// result.cost   -> before markup
-// result.price  -> what you quote
+// result.lines -> every step of the sum    result.cost -> before markup    result.price -> what you quote
 
-const number = nextNumber('PI', '2027-01-31', alreadyUsedNumbers);
-const html = renderHtml(buildProforma({ number, date: '2027-01-31', seller, buyer, lines }));
+// 2. Quote history
+let book = tacir.emptyBook();
+let quote;
+({ book, quote } = tacir.createQuote(book, quoteData, { date: '2027-01-31' }));   // PI-310127, draft
+({ book } = tacir.setStatus(book, quote.number, 'sent', { date: '2027-01-31' }));
+({ book } = tacir.reviseQuote(book, quote.number, { validUntil: '2027-02-20' }, { date: '2027-02-02' })); // revision 2
+
+// 3. Stock
+let ledger = tacir.emptyLedger();
+({ ledger } = tacir.addLot(ledger, { sku: 'SS304-2B-1.5', quantity: 25, status: 'in_transit', eta: '2027-02-15' }));
+const { taken } = tacir.reserve(ledger, { sku: 'SS304-2B-1.5', quantity: 10, ref: quote.number });
+
+// 4. Documents
+const html = tacir.renderHtml(quote.data, { lang: 'tr' });
 ```
 
-## The surcharge table
+Errors carry a `code` you can check, for example `PRODUCT_NOT_LISTED`, `THICKNESS_NOT_LISTED`, `BASE_MISSING`,
+`QUOTE_EXPIRED`, `STATUS_NOT_ALLOWED`, `STOCK_SHORT`, `RATE_MISSING`, `INCOTERM_PLACE_MISSING`.
+The full list is in [docs/reference.md](docs/reference.md).
 
-```json
-{
-  "currency": "USD",
-  "unit": "MT",
-  "standardWidths": [1000, 1250, 1500],
-  "products": {
-    "304_2B": {
-      "base": "304",
-      "bands": [{ "over": 0.3, "upTo": 0.5, "extra": 120 }],
-      "widthExtras": { "1000": 15 }
-    }
-  },
-  "options": { "slit": { "label": "Slit edge", "extra": 20 } }
-}
-```
+## Design rules
 
-A band covers sizes above `over`, up to and including `upTo`.
-The product key is `GRADE_SURFACE`. `base` names which base price the product starts from.
+These are short, and they are the reason the project is worth trusting with a quote.
 
-Errors carry a `code` you can check, for example `PRODUCT_NOT_LISTED`, `THICKNESS_NOT_LISTED`,
-`BASE_MISSING`, `OPTION_NOT_LISTED`, `LINES_MISSING`, `LINE_INVALID`.
+1. **Never guess.** A size, product, rate or party that is not in your data gives a clear error. A wrong price is worse than no price.
+2. **Money in whole cents, quantities in thousandths.** No rounding dust in totals.
+3. **Show the work.** A price comes with every line that made it.
+4. **Numbers are forever.** A quote number is never reused; an edit is a revision.
+5. **Nothing is promised twice.** A reservation either fully succeeds or changes nothing.
+6. **Your data is plain files.** Readable JSON, no lock-in, no account, no server.
+7. **No dependencies.** Small enough to read in an afternoon and audit before you rely on it.
+
+More in [docs/architecture.md](docs/architecture.md).
 
 ## Roadmap
 
-- quote history, and proforma numbering that survives edits
-- customers and suppliers
-- stock, including goods still on the water
-- orders, packing list and commercial invoice
-- multi-currency and more languages on documents
-- a small web screen on top of the same functions
+The goal is a complete, open ERP for a 1 to 20 person trading company. Planned, in order:
 
-Issues and pull requests are welcome. If you run a trading desk and something here does not match
-how you quote, that is exactly the feedback this project needs.
+| Stage | What | State |
+| --- | --- | --- |
+| 0.1 | Pricing from a surcharge table, proforma invoice | done |
+| 0.2 | Quote history, customers and suppliers, stock with goods in transit, commercial invoice, packing list, currencies, Incoterms, Turkish documents | done |
+| 0.3 | Sales orders made from an accepted quote; purchase orders to suppliers; landed cost per lot (freight, duty, insurance spread over the goods) | planned |
+| 0.4 | Shipments: container and bill of lading tracking, document set per shipment, ETA changes flowing to reservations | planned |
+| 0.5 | Receivables and payables: advance and balance payments against a proforma, what is due this week | planned |
+| 0.6 | A small local web screen on top of the same functions | planned |
+| later | More document languages, PDF output without a browser, import from spreadsheets, multi-user with roles | planned |
+
+Details and the reasoning behind the order: [docs/roadmap.md](docs/roadmap.md). The longer view: [docs/vision.md](docs/vision.md).
+
+## Documentation
+
+- [Getting started](docs/getting-started.md): install, first quote, first shipment
+- [Data formats](docs/data-formats.md): the surcharge table, quote, packing list and rate sheet files
+- [Reference](docs/reference.md): every function and every error code
+- [Architecture](docs/architecture.md): how the code is laid out and why
+- [Vision](docs/vision.md) and [Roadmap](docs/roadmap.md)
+- [FAQ](docs/faq.md)
+- [Changelog](CHANGELOG.md)
+
+## Contributing
+
+If you run a trading desk and something here does not match how you quote, ship or count stock,
+that is exactly the feedback this project needs: open an issue and describe your day.
+Code, translations of document labels and surcharge-table examples from other industries are all welcome.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Tests
 
@@ -113,4 +209,4 @@ npm test
 
 ## License
 
-MIT
+[MIT](LICENSE). Use it, change it, build your business on it.

@@ -1,0 +1,51 @@
+$ tacir price examples/surcharges.json examples/bases.json --grade 430 --surface BA --thickness 0.6 --width 1250 --option pe-film --freight 40 --markup-percent 3
+Base 430                    1000.00
+Thickness 0.6 mm              90.00
+PE film                       25.00
+Freight                       40.00
+Cost                        1155.00
+Price                       1189.65 USD/MT
+
+$ tacir party add --type customer --name "Sample Fabrication Co." --country Demoland
+Saved C-0001: Sample Fabrication Co.
+
+$ tacir stock add --sku SS304-2B-1.5 --quantity 20 --status in_stock --cost 1900
+Saved lot L-0001: 20 MT SS304-2B-1.5, in_stock.
+$ tacir stock add --sku SS304-2B-1.5 --quantity 25 --status in_transit --eta 2027-02-15 --cost 1870
+Saved lot L-0002: 25 MT SS304-2B-1.5, in_transit.
+$ tacir stock add --sku SS304-2B-1.5 --quantity 100
+Saved lot L-0003: 100 MT SS304-2B-1.5, ordered.
+
+$ tacir quote new examples/quote.json --date 2027-01-31
+Saved PI-310127 as a draft.
+$ tacir quote send PI-310127 --date 2027-01-31
+PI-310127 is sent.
+
+$ tacir stock reserve --sku SS304-2B-1.5 --quantity 25 --ref PI-310127
+LOT     QUANTITY  STATUS      ETA
+L-0001  20        in_stock    -
+L-0002  5         in_transit  2027-02-15
+
+$ tacir stock status
+SKU           UNIT  IN STOCK  ON THE WATER  ORDERED  RESERVED  AVAILABLE  NEXT ETA
+SS304-2B-1.5  MT    20        25            100      25        20         2027-02-15
+
+$ tacir quote accept PI-310127 --date 2027-02-10
+Quote PI-310127 was valid until 2027-02-07. Revise it before accepting.
+
+$ tacir quote accept PI-310127 --date 2027-02-05
+PI-310127 is accepted.
+
+$ tacir quote list
+NUMBER     REV  STATUS    DATE        VALID UNTIL  BUYER                   TOTAL
+PI-310127  1    accepted  2027-01-31  2027-02-07   Sample Fabrication Co.  USD 63,677.75
+
+$ tacir incoterm "CIF Example Port"
+CIF Example Port - Cost, Insurance and Freight (sea and inland waterway only)
+Seller arranges:
+  - Export clearance
+  - Main carriage to Example Port
+  - Cargo insurance in the buyer's name
+
+$ tacir convert 63677.75 USD EUR examples/rates.json
+EUR 57,309.98  (rate 0.9, sheet of 2027-01-31)

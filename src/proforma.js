@@ -1,6 +1,9 @@
 'use strict';
 // Turns a quote (seller, buyer, lines, terms) into totals and a self-contained HTML proforma invoice.
 // The HTML has no scripts, no remote files and prints on one A4 page from any browser ("Save as PDF").
+// The same layout prints the commercial invoice: renderHtml(quote, { kind: 'invoice' }).
+
+const { labels } = require('./i18n');
 
 const isNum = v => typeof v === 'number' && Number.isFinite(v);
 const toCents = v => Math.round(v * 100);
@@ -67,36 +70,15 @@ function buildProforma(quote) {
     number: String(quote.number), date: quote.date || '', validUntil: quote.validUntil || '', currency,
     seller: quote.seller, buyer: quote.buyer, lines, charges,
     subtotal: subtotalCents / 100, total: (subtotalCents + chargesCents) / 100,
-    terms: quote.terms || {}, bank: quote.bank || null, notes: quote.notes || ''
+    reference: quote.reference || '', terms: quote.terms || {}, bank: quote.bank || null, notes: quote.notes || ''
   };
 }
 
-const PARTY_FIELDS = [['address', ''], ['country', ''], ['taxId', 'Tax ID: '], ['phone', 'Tel: '], ['email', '']];
-const TERM_LABELS = { incoterm: 'Delivery terms', payment: 'Payment', delivery: 'Delivery time', origin: 'Origin', packing: 'Packing', tolerance: 'Quantity tolerance' };
-const BANK_LABELS = { beneficiary: 'Beneficiary', bank: 'Bank', iban: 'IBAN', swift: 'SWIFT', currency: 'Currency' };
+const PARTY_FIELDS = ['address', 'country', 'taxId', 'phone', 'email'];
+const TERM_KEYS = { incoterm: 'incoterm', payment: 'payment', delivery: 'delivery', origin: 'origin', packing: 'packing', tolerance: 'tolerance' };
+const BANK_KEYS = { beneficiary: 'beneficiary', bank: 'bankName', iban: 'iban', swift: 'swift', currency: 'currency' };
 
-function party(title, p) {
-  const rows = PARTY_FIELDS.filter(([f]) => p[f]).map(([f, label]) => `<div>${escapeHtml(label + p[f])}</div>`).join('');
-  return `<td class="party"><div class="cap">${title}</div><div class="name">${escapeHtml(p.name)}</div>${rows}</td>`;
-}
-
-function pairs(obj, labels) {
-  return Object.entries(obj || {}).filter(([, v]) => v != null && String(v).trim())
-    .map(([k, v]) => `<tr><th>${escapeHtml(labels[k] || k)}</th><td>${escapeHtml(v)}</td></tr>`).join('');
-}
-
-function renderHtml(proforma) {
-  const p = proforma.lines && proforma.total != null && proforma.subtotal != null ? proforma : buildProforma(proforma);
-  const cur = p.currency;
-  const rows = p.lines.map(l => `<tr><td>${l.no}</td><td>${escapeHtml(l.description)}</td><td class="r">${escapeHtml(l.quantity.toLocaleString('en-US'))} ${escapeHtml(l.unit)}</td><td class="r">${escapeHtml(money(l.unitPrice, cur))}</td><td class="r">${escapeHtml(money(l.amount, cur))}</td></tr>`).join('');
-  const charges = p.charges.map(c => `<tr><td colspan="4" class="r">${escapeHtml(c.label)}</td><td class="r">${escapeHtml(money(c.amount, cur))}</td></tr>`).join('');
-  const subtotal = p.charges.length ? `<tr><td colspan="4" class="r">Subtotal</td><td class="r">${escapeHtml(money(p.subtotal, cur))}</td></tr>` : '';
-  const terms = pairs(p.terms, TERM_LABELS);
-  const bank = p.bank ? pairs(p.bank, BANK_LABELS) : '';
-  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Proforma Invoice ${escapeHtml(p.number)}</title>
-<style>
-@page{size:A4;margin:16mm}
+const CSS = `@page{size:A4;margin:16mm}
 body{font:11pt/1.4 Helvetica,Arial,sans-serif;color:#111;margin:0}
 h1{font-size:18pt;margin:0 0 2mm;letter-spacing:.5px}
 table{border-collapse:collapse;width:100%}
@@ -112,23 +94,59 @@ table{border-collapse:collapse;width:100%}
 .kv td{padding:.6mm 0}
 h2{font-size:9pt;text-transform:uppercase;letter-spacing:.6px;margin:7mm 0 2mm}
 .notes{white-space:pre-wrap}
-.sign{margin-top:16mm;width:60mm;border-top:.5px solid #111;padding-top:1.5mm;font-size:9pt;color:#555}
+.sign{margin-top:16mm;width:60mm;border-top:.5px solid #111;padding-top:1.5mm;font-size:9pt;color:#555}`;
+
+function party(title, p, L) {
+  const prefix = { taxId: `${L.taxId}: `, phone: `${L.tel}: ` };
+  const rows = PARTY_FIELDS.filter(f => p[f]).map(f => `<div>${escapeHtml((prefix[f] || '') + p[f])}</div>`).join('');
+  return `<td class="party"><div class="cap">${escapeHtml(title)}</div><div class="name">${escapeHtml(p.name)}</div>${rows}</td>`;
+}
+
+function pairs(obj, keys, L) {
+  return Object.entries(obj || {}).filter(([, v]) => v != null && String(v).trim())
+    .map(([k, v]) => `<tr><th>${escapeHtml(L[keys[k]] || k)}</th><td>${escapeHtml(v)}</td></tr>`).join('');
+}
+
+// Shared page frame, also used by the packing list.
+function page(title, lang, body) {
+  return `<!doctype html>
+<html lang="${escapeHtml(lang)}"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
+<style>
+${CSS}
 </style></head><body>
-<h1>PROFORMA INVOICE</h1>
-<table class="meta"><tr>
-<td><div class="cap">No</div>${escapeHtml(p.number)}</td>
-<td><div class="cap">Date</div>${escapeHtml(p.date)}</td>
-<td><div class="cap">Valid until</div>${escapeHtml(p.validUntil || '-')}</td>
-</tr></table>
-<table><tr>${party('Seller', p.seller)}${party('Buyer', p.buyer)}</tr></table>
-<table class="items"><thead><tr><th>#</th><th>Description</th><th class="r">Quantity</th><th class="r">Unit price</th><th class="r">Amount</th></tr></thead>
-<tbody>${rows}${subtotal}${charges}<tr class="total"><td colspan="4" class="r">Total</td><td class="r">${escapeHtml(money(p.total, cur))}</td></tr></tbody></table>
-${terms ? `<h2>Terms</h2><table class="kv">${terms}</table>` : ''}
-${bank ? `<h2>Bank details</h2><table class="kv">${bank}</table>` : ''}
-${p.notes ? `<h2>Notes</h2><div class="notes">${escapeHtml(p.notes)}</div>` : ''}
-<div class="sign">Authorised signature, ${escapeHtml(p.seller.name)}</div>
+${body}
 </body></html>
 `;
 }
 
-module.exports = { buildProforma, renderHtml, nextNumber, escapeHtml, ProformaError };
+// options: { lang?: 'en' | 'tr', kind?: 'proforma' | 'invoice' }
+function renderHtml(proforma, options = {}) {
+  const p = proforma.lines && proforma.total != null && proforma.subtotal != null ? proforma : buildProforma(proforma);
+  const lang = String(options.lang || 'en').toLowerCase();
+  const L = labels(lang);
+  const title = options.kind === 'invoice' ? L.invoice : L.proforma;
+  const cur = p.currency;
+  const rows = p.lines.map(l => `<tr><td>${l.no}</td><td>${escapeHtml(l.description)}</td><td class="r">${escapeHtml(l.quantity.toLocaleString('en-US'))} ${escapeHtml(l.unit)}</td><td class="r">${escapeHtml(money(l.unitPrice, cur))}</td><td class="r">${escapeHtml(money(l.amount, cur))}</td></tr>`).join('');
+  const charges = p.charges.map(c => `<tr><td colspan="4" class="r">${escapeHtml(c.label)}</td><td class="r">${escapeHtml(money(c.amount, cur))}</td></tr>`).join('');
+  const subtotal = p.charges.length ? `<tr><td colspan="4" class="r">${escapeHtml(L.subtotal)}</td><td class="r">${escapeHtml(money(p.subtotal, cur))}</td></tr>` : '';
+  const terms = pairs(p.terms, TERM_KEYS, L);
+  const bank = p.bank ? pairs(p.bank, BANK_KEYS, L) : '';
+  const third = options.kind === 'invoice'
+    ? `<td><div class="cap">${escapeHtml(L.reference)}</div>${escapeHtml(p.reference || '-')}</td>`
+    : `<td><div class="cap">${escapeHtml(L.validUntil)}</div>${escapeHtml(p.validUntil || '-')}</td>`;
+  return page(`${title} ${p.number}`, lang, `<h1>${escapeHtml(title)}</h1>
+<table class="meta"><tr>
+<td><div class="cap">${escapeHtml(L.no)}</div>${escapeHtml(p.number)}</td>
+<td><div class="cap">${escapeHtml(L.date)}</div>${escapeHtml(p.date)}</td>
+${third}
+</tr></table>
+<table><tr>${party(L.seller, p.seller, L)}${party(L.buyer, p.buyer, L)}</tr></table>
+<table class="items"><thead><tr><th>#</th><th>${escapeHtml(L.description)}</th><th class="r">${escapeHtml(L.quantity)}</th><th class="r">${escapeHtml(L.unitPrice)}</th><th class="r">${escapeHtml(L.amount)}</th></tr></thead>
+<tbody>${rows}${subtotal}${charges}<tr class="total"><td colspan="4" class="r">${escapeHtml(L.total)}</td><td class="r">${escapeHtml(money(p.total, cur))}</td></tr></tbody></table>
+${terms ? `<h2>${escapeHtml(L.terms)}</h2><table class="kv">${terms}</table>` : ''}
+${bank ? `<h2>${escapeHtml(L.bank)}</h2><table class="kv">${bank}</table>` : ''}
+${p.notes ? `<h2>${escapeHtml(L.notes)}</h2><div class="notes">${escapeHtml(p.notes)}</div>` : ''}
+<div class="sign">${escapeHtml(L.signature)}, ${escapeHtml(p.seller.name)}</div>`);
+}
+
+module.exports = { buildProforma, renderHtml, nextNumber, escapeHtml, money, party, pairs, page, ProformaError };

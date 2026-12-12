@@ -1,12 +1,12 @@
 {
   "name": "tacir-erp",
-  "version": "0.1.0",
-  "description": "Open-source ERP for small trading companies. First module: surcharge-table pricing and proforma invoices. No dependencies.",
+  "version": "0.2.0",
+  "description": "Open-source ERP for small trading companies: pricing, quotes, proforma and shipping documents, stock on the water. No dependencies.",
   "license": "MIT",
   "main": "src/index.js",
   "bin": { "tacir": "bin/cli.js" },
   "engines": { "node": ">=18" },
   "scripts": { "test": "node --test" },
   "keywords": ["erp", "trade", "export", "import", "quote", "pricing", "proforma", "invoice", "commodities", "metal"],
-  "files": ["src", "bin", "examples", "README.md", "LICENSE"]
+  "files": ["src", "bin", "examples", "docs", "README.md", "CHANGELOG.md", "LICENSE"]
 }

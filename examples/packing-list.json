@@ -1,0 +1,27 @@
+{
+  "number": "PL-0001",
+  "date": "2027-03-01",
+  "reference": "PI-310127",
+  "seller": {
+    "name": "Example Metals Ltd.",
+    "address": "1 Sample Street, Example City",
+    "country": "Exampleland"
+  },
+  "buyer": {
+    "name": "Sample Fabrication Co.",
+    "address": "99 Demo Avenue, Testville",
+    "country": "Demoland"
+  },
+  "packages": [
+    { "marks": "SFC / PI-310127 / 1-5", "description": "Stainless steel coil 304 2B, 1.5 x 1250 mm", "count": 5, "kind": "coils", "netKg": 25000, "grossKg": 25150, "dimensions": "ID 610 mm, eye to sky on pallet" },
+    { "marks": "SFC / PI-310127 / 6-7", "description": "Stainless steel coil 430 BA, 0.6 x 1250 mm, PE film", "count": 2, "kind": "coils", "netKg": 10500, "grossKg": 10595.5 }
+  ],
+  "shipment": {
+    "vessel": "MV Example Trader / 001E",
+    "portOfLoading": "Example Port",
+    "portOfDischarge": "Demo Harbour",
+    "container": "EXAU0000000, EXAU0000001",
+    "seal": "000000, 000001"
+  },
+  "notes": "All names, weights and numbers in this file are made up."
+}

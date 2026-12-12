@@ -85,10 +85,24 @@ Both parts throw an error with a `code` you can check:
 npm test
 ```
 
+## Why
+
+Small metal traders quote from spreadsheets: a base price that moves every day, a surcharge sheet from the mill,
+and a proforma typed by hand. One wrong cell and the quote is wrong. General ERPs do not know what a thickness band
+or a slit-edge extra is, and the ones that do are closed and priced for large mills.
+
 ## Roadmap
 
-This is the first piece of a planned open-source ERP for metal traders. Today it covers pricing and the proforma invoice.
-Planned next, in the open: quote history, customers and suppliers, stock, orders and shipping documents.
+This is the first piece of an open-source ERP for metal traders. It is early: today it covers pricing and the proforma invoice.
+Planned next, in the open:
+
+- quote history and proforma numbering that survives edits
+- customers and suppliers
+- stock and incoming vessels
+- orders, packing list and commercial invoice
+- a small web screen on top of the same functions
+
+Issues and pull requests are welcome.
 
 ## Türkçe
 

@@ -45,7 +45,8 @@ The in-house system has earned its place at my desk. I use it for stock control,
 and for printing proformas, then for the packing list and the commercial invoice, and for keeping track
 of the documents of each deal. A full order cycle, from the first price to the last shipping paper, has
 been completed on it three times: three real orders, taken and carried through while working with it.
-I am not its only user either. Another trader works with it too, and is happy with it.
+We are a two-person trading company. Both of us run our orders on this system, and I am the one who
+builds it. My partner at the desk uses it every bit as much as I do, and is happy with it.
 
 To be exact about where things stand: that track record belongs to the in-house system, not to the code
 in this repository. tacir-erp is the open version, written fresh, and it is not yet the system that runs

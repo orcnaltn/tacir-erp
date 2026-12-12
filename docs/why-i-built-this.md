@@ -24,11 +24,11 @@ templates and chat messages, and every mistake is paid for in money or in trust.
 General ERPs are built for factories and shops. The ones made for trading are closed, and priced and
 sized for companies far bigger than mine.
 
-So I started building my own system for my own company, around my own workflow: pricing from the surcharge
+So in October 2026 I started building my own system for my own company, around my own workflow: pricing from the surcharge
 table, proformas that number themselves, and the rest of the deal after that. That in-house system is
 private and stays private, because it holds my company's commercial data.
 
-**tacir-erp is the open version of what that work taught me.** It is written fresh, with made-up sample
+**tacir-erp is the open version of what that work taught me**, opened up in December 2026. It is written fresh, with made-up sample
 data, and it carries the rules I learned the hard way at the desk:
 
 - A price must never be a guess. If the table does not list it, the answer is an error.

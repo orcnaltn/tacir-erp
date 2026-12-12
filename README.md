@@ -36,7 +36,7 @@ tacir-erp starts from the trader's desk and works outward: **quote, proforma, st
 
 > I am a trader, not a career software engineer. I run a small metals trading company, and my day is
 > quotes, proformas, stock on the way and shipping papers. Software built for a company my size is hard
-> to find, so I began building my own system around my own workflow. That system is private, because it
+> to find, so in October 2026 I began building my own system around my own workflow. That system is private, because it
 > holds my company's data. It has carried three real orders end to end, from stock check and price to
 > proforma, packing list and commercial invoice, and another trader uses it too. tacir-erp is the open
 > version of what that work taught me: written fresh, with made-up sample data, one tested module at a

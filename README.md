@@ -1,25 +1,42 @@
-# metal-proforma
+# tacir-erp
 
-Price flat metal products (stainless steel, aluminium coil and sheet) the way traders do it,
-and print a proforma invoice. Small, readable, no dependencies.
+An open-source ERP for small trading companies: the ones that buy in one country, sell in another,
+and run the whole business from spreadsheets and hand-typed proformas.
 
-**Price per ton = base price + surcharges from a table + freight, then your markup.**
+*Tacir* is the Turkish word for merchant.
 
-- The surcharge table is a plain JSON file you own: thickness bands, width extras, options such as slit edge or PE film.
-- Widths round to the nearest standard width. A tie goes to the wider one.
-- It never guesses. A thickness, product or option that is not in your table gives a clear error, not a price.
+**Status: early.** The first module works today: pricing from a surcharge table, and the proforma invoice.
+The rest of the roadmap below is being built in the open.
+
+## Why
+
+A small trading company quotes from a base price that moves every day, a surcharge sheet from the supplier,
+freight, and a margin. Then someone types a proforma by hand. One wrong cell and the quote is wrong.
+
+General ERPs are built for factories and shops. They do not know what a thickness band, an Incoterm
+or a "valid until" date on a quote is, and the trade-specific ones are closed and priced for large companies.
+tacir-erp starts from the trader's desk: quote, proforma, stock on the way, shipment.
+
+## What works today
+
+**Price per unit = base price + surcharges from a table + freight, then your markup.**
+
+- The surcharge table is a plain JSON file you own: bands, size extras, options.
+  The example prices stainless steel coil, but the table can describe any product priced as "base plus extras".
+- Sizes round to the nearest standard size. A tie goes to the larger one.
+- It never guesses. A size, product or option that is not in your table gives a clear error, not a price.
 - Money is added in whole cents, so totals have no rounding dust.
 - The proforma is one self-contained HTML page (no scripts, no remote files). Open it and choose Print > Save as PDF.
+- Proforma numbers never repeat.
+- No dependencies. Runs anywhere Node.js 18+ runs.
 
 All names, prices and bank details in `examples/` are made up.
 
 ## Try it
 
-Needs Node.js 18 or newer.
-
 ```sh
-git clone https://github.com/orcnaltn/metal-proforma
-cd metal-proforma
+git clone https://github.com/orcnaltn/tacir-erp
+cd tacir-erp
 
 node bin/cli.js price examples/surcharges.json examples/bases.json \
   --grade 304 --surface 2B --thickness 1.5 --width 1250 --markup-percent 3
@@ -36,7 +53,7 @@ Price                       2060.00 USD/MT
 ## Use it in code
 
 ```js
-const { priceItem, buildProforma, renderHtml, nextNumber } = require('metal-proforma');
+const { priceItem, buildProforma, renderHtml, nextNumber } = require('tacir-erp');
 
 const result = priceItem(
   { grade: '430', surface: 'BA', thickness: 0.6, width: 1250, options: ['pe-film'], freightPerTon: 40 },
@@ -70,44 +87,29 @@ const html = renderHtml(buildProforma({ number, date: '2027-01-31', seller, buye
 }
 ```
 
-A band covers thicknesses above `over`, up to and including `upTo`.
+A band covers sizes above `over`, up to and including `upTo`.
 The product key is `GRADE_SURFACE`. `base` names which base price the product starts from.
 
-## Errors
+Errors carry a `code` you can check, for example `PRODUCT_NOT_LISTED`, `THICKNESS_NOT_LISTED`,
+`BASE_MISSING`, `OPTION_NOT_LISTED`, `LINES_MISSING`, `LINE_INVALID`.
 
-Both parts throw an error with a `code` you can check:
-`PRODUCT_NOT_LISTED`, `THICKNESS_NOT_LISTED`, `BASE_MISSING`, `WIDTH_INVALID`, `OPTION_NOT_LISTED`,
-`TABLE_INVALID`, `LINES_MISSING`, `LINE_INVALID`, `BUYER_MISSING`, `SELLER_MISSING`, `NUMBER_MISSING`.
+## Roadmap
+
+- quote history, and proforma numbering that survives edits
+- customers and suppliers
+- stock, including goods still on the water
+- orders, packing list and commercial invoice
+- multi-currency and more languages on documents
+- a small web screen on top of the same functions
+
+Issues and pull requests are welcome. If you run a trading desk and something here does not match
+how you quote, that is exactly the feedback this project needs.
 
 ## Tests
 
 ```sh
 npm test
 ```
-
-## Why
-
-Small metal traders quote from spreadsheets: a base price that moves every day, a surcharge sheet from the mill,
-and a proforma typed by hand. One wrong cell and the quote is wrong. General ERPs do not know what a thickness band
-or a slit-edge extra is, and the ones that do are closed and priced for large mills.
-
-## Roadmap
-
-This is the first piece of an open-source ERP for metal traders. It is early: today it covers pricing and the proforma invoice.
-Planned next, in the open:
-
-- quote history and proforma numbering that survives edits
-- customers and suppliers
-- stock and incoming vessels
-- orders, packing list and commercial invoice
-- a small web screen on top of the same functions
-
-Issues and pull requests are welcome.
-
-## Türkçe
-
-Paslanmaz ve alüminyum gibi yassı metal ürünlerde ton fiyatını hesaplar (baz fiyat + ek ücret tablosu + navlun + kâr)
-ve tek sayfalık proforma fatura üretir. Ek ücret tablosu sizin JSON dosyanızdır. Örneklerdeki tüm isim, fiyat ve banka bilgileri uydurmadır.
 
 ## License
 

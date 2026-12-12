@@ -1,12 +1,12 @@
 {
-  "name": "metal-proforma",
+  "name": "tacir-erp",
   "version": "0.1.0",
-  "description": "Price flat metal products from a base price plus a surcharge table, and print a proforma invoice. No dependencies.",
+  "description": "Open-source ERP for small trading companies. First module: surcharge-table pricing and proforma invoices. No dependencies.",
   "license": "MIT",
   "main": "src/index.js",
-  "bin": { "metal-proforma": "bin/cli.js" },
+  "bin": { "tacir": "bin/cli.js" },
   "engines": { "node": ">=18" },
   "scripts": { "test": "node --test" },
-  "keywords": ["stainless-steel", "aluminium", "metal", "pricing", "quote", "proforma", "invoice", "erp"],
+  "keywords": ["erp", "trade", "export", "import", "quote", "pricing", "proforma", "invoice", "commodities", "metal"],
   "files": ["src", "bin", "examples", "README.md", "LICENSE"]
 }

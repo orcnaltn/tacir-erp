@@ -3,11 +3,11 @@
 const fs = require('node:fs');
 const { priceItem, buildProforma, renderHtml } = require('../src');
 
-const HELP = `metal-proforma
+const HELP = `tacir-erp
 
-  metal-proforma price <table.json> <bases.json> --grade 304 --surface 2B --thickness 1.5 --width 1250
+  tacir price <table.json> <bases.json> --grade 304 --surface 2B --thickness 1.5 --width 1250
                        [--option slit --option pe-film] [--freight 40] [--markup-percent 3] [--markup-per-ton 25]
-  metal-proforma proforma <quote.json> [-o proforma.html]
+  tacir proforma <quote.json> [-o proforma.html]
 
 Open the HTML in a browser and choose Print > Save as PDF.`;
 

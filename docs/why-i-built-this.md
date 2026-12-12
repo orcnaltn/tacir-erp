@@ -21,8 +21,8 @@ templates and chat messages, and every mistake is paid for in money or in trust.
 
 ## What I did about it
 
-I looked for software first. General ERPs wanted me to be a factory or a shop. The ones made for trading
-were closed, and priced and sized for companies far bigger than mine.
+General ERPs are built for factories and shops. The ones made for trading are closed, and priced and
+sized for companies far bigger than mine.
 
 So I started building my own system for my own company, around my own workflow: pricing from the surcharge
 table, proformas that number themselves, and the rest of the deal after that. That in-house system is

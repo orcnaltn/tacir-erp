@@ -85,6 +85,11 @@ Both parts throw an error with a `code` you can check:
 npm test
 ```
 
+## Roadmap
+
+This is the first piece of a planned open-source ERP for metal traders. Today it covers pricing and the proforma invoice.
+Planned next, in the open: quote history, customers and suppliers, stock, orders and shipping documents.
+
 ## Türkçe
 
 Paslanmaz ve alüminyum gibi yassı metal ürünlerde ton fiyatını hesaplar (baz fiyat + ek ücret tablosu + navlun + kâr)

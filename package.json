@@ -1,7 +1,7 @@
 {
   "name": "tacir-erp",
-  "version": "0.2.0",
-  "description": "Open-source ERP for small trading companies: pricing, quotes, proforma and shipping documents, stock on the water. No dependencies.",
+  "version": "0.3.0",
+  "description": "Open-source ERP for small trading companies: pricing, quotes, proforma and shipping documents, stock on the water, with a local web screen. No dependencies.",
   "license": "MIT",
   "main": "src/index.js",
   "bin": { "tacir": "bin/cli.js" },

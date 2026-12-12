@@ -10,5 +10,6 @@ module.exports = {
   ...require('./currency'),
   ...require('./incoterms'),
   ...require('./i18n'),
-  ...require('./store')
+  ...require('./store'),
+  ...require('./desk')
 };

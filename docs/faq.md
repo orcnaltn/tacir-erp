@@ -1,8 +1,8 @@
 # FAQ
 
 **Is this ready to run my company on?**
-The parts listed as working are tested and usable today, from the command line. It is an early project
-with one maintainer and no web screen yet. Try it next to your current spreadsheets before relying on it,
+The parts listed as working are tested and usable today, from the command line or the local web screen. It is an early project
+with one maintainer, and the screen is new. Try it next to your current spreadsheets before relying on it,
 and keep backups of the data folder.
 
 **I do not sell steel. Is this for me?**
@@ -16,7 +16,7 @@ See [architecture](architecture.md).
 
 **Why the command line first?**
 Because the rules matter more than the screen. Once pricing, numbering and reservations are right and tested,
-a web screen is a thin layer on top. It is on the [roadmap](roadmap.md).
+a web screen is a thin layer on top. The first version of that screen is in 0.3: start it with `tacir demo`.
 
 **Does it fetch exchange rates or metal prices?**
 No, on purpose. The rate and the base price on a quote are business decisions. You supply them, dated,

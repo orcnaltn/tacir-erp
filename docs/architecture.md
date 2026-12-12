@@ -20,7 +20,8 @@ src/*.js            the core: pure functions on plain objects
 - **State is a plain object you pass in and get back.** `createQuote(book, ...)` returns a new `book`.
   The old one is untouched, so "undo" is keeping the old value, and two steps can be checked before anything is saved.
 - **The edges are thin.** The command line and the store are the only places where files and today's date exist.
-  The planned web screen will be a third edge on the same functions, not a rewrite.
+  The web screen (`src/web/`) is a third edge on the same functions, not a rewrite: every button calls the function
+  the command line calls. Pages are plain HTML forms with no scripts, served on this computer only (127.0.0.1).
 
 ## Decisions and their reasons
 

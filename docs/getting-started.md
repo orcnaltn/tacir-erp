@@ -5,13 +5,33 @@ You need [Node.js](https://nodejs.org) 18 or newer. Nothing else is installed: t
 ```sh
 git clone https://github.com/orcnaltn/tacir-erp
 cd tacir-erp
-npm test          # optional: 42 tests should pass
+npm test          # optional: 56 tests should pass
 npm link          # optional: gives you the `tacir` command
 ```
 
 Without `npm link`, write `node bin/cli.js` wherever this guide says `tacir`.
 
 Everything in `examples/` is made up. Copy those files and replace the contents with your own.
+
+## 0. Look around first: the web screen
+
+```sh
+tacir demo
+```
+
+This writes made-up sample data into `./tacir-demo` and starts the screen at `http://127.0.0.1:8321`.
+Open that address in your browser. Stop it with Ctrl+C. Use `--port 9000` if the port is busy.
+
+- **Quote desk**: choose a customer, type the lines, and see cost, margin, offer and stock cover per line.
+  "Save as quote" makes a numbered draft.
+- **Quotes**: mark a quote sent, accepted or declined, reserve stock for it, print the proforma or the invoice.
+- **Stock**: what is free to sell, lot by lot; mark a lot shipped or arrived; add a lot.
+- **Customers & suppliers** and **Price table**: the lists everything else reads from. Base prices are edited here.
+
+To run the screen on your own data, use `tacir serve --data ./my-data`. The data folder then needs
+`pricing.json` (your surcharge table), `bases.json` (today's base prices) and `company.json`
+(your seller details, bank and default terms; copy the shape from `./tacir-demo/company.json`).
+The screen listens on this computer only and has no sign-in, so do not expose it to a network.
 
 ## 1. Your surcharge table
 

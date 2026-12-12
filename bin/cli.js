@@ -34,6 +34,10 @@ Stock, including goods on the water
   tacir stock release <ref>
   tacir stock status [--sku SS304-2B-1.5]
 
+Web screen (this computer only)
+  tacir demo  [--port 8321] [--data ./tacir-demo]   start the screen with made-up sample data
+  tacir serve [--port 8321]                         start the screen on your own data folder
+
 Common flags
   --data <folder>   where quotes, parties and stock are kept (default ./tacir-data, or TACIR_DATA)
   --date YYYY-MM-DD the business date to record (default today)
@@ -176,6 +180,15 @@ function main(argv) {
     console.log('Seller arranges:');
     for (const d of t.sellerDuties(rest.join(' '))) console.log(`  - ${d}`);
     return;
+  }
+  if (cmd === 'serve' || cmd === 'demo') {
+    const { serve } = require('../src/web/server');
+    const st = cmd === 'demo' ? t.openStore(flags.data || './tacir-demo') : store();
+    if (cmd === 'demo' && require('../src/demo').seedDemo(st, { date })) console.log(`Sample data written to ${st.dir} (all of it made up).`);
+    const port = flags.port == null ? 8321 : num(flags.port, 'port');
+    return serve({ store: st, port, today: flags.date ? () => flags.date : undefined })
+      .then(() => console.log(`tacir-erp is running at http://127.0.0.1:${port}  (data: ${st.dir}, stop with Ctrl+C)`))
+      .catch(e => { console.error(e.code === 'EADDRINUSE' ? `Port ${port} is busy. Try --port ${port + 1}.` : e.message); process.exit(1); });
   }
   if (cmd === 'quote') return quoteCommand(rest[0], rest.slice(1), flags, store(), date);
   if (cmd === 'party') return partyCommand(rest[0], rest.slice(1), flags, store());

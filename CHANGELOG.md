@@ -3,8 +3,14 @@
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org);
 before 1.0, a minor version may change function signatures.
 
-## Unreleased
+## 0.3.0 (2026-12-12)
 
+Added
+- Web screen: `tacir demo` and `tacir serve`. Quote desk, quotes, stock, customers and suppliers, price table.
+  Plain HTML forms, no scripts, no dependencies, 127.0.0.1 only. Forms posted from other sites are refused.
+- `buildDesk`, `deskToQuote`, `skuFor`: several lines priced together with totals and a stock check per line.
+- `seedDemo`: made-up sample data for an empty data folder.
+- Docs: screen pictures on the home page; getting started with the screen.
 - Docs: pictures of real output on the home page (price calculation, a deal in the terminal, proforma,
   commercial invoice, packing list) and an order cycle diagram that marks what is built and what is planned.
 - Docs: "Why I built this", a first-hand note from the maintainer, with the track record of the

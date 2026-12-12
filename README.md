@@ -13,7 +13,8 @@ and run the whole business from spreadsheets, chat messages and hand-typed profo
 > **Status: early, and honest about it.** This open repository was published in December 2026 and grows out of an in-house
 > system in the making since October 2026. The core described under
 > [What works today](#what-works-today) is written, tested and usable from the command line or as a library.
-> Everything under [Roadmap](#roadmap) is planned, not built. There is no web screen yet.
+> Everything under [Roadmap](#roadmap) is planned, not built. The web screen is new in 0.3 and covers quoting,
+> quotes, stock, customers and the price table; orders, shipments and payments are not built yet.
 
 ---
 
@@ -21,6 +22,22 @@ and run the whole business from spreadsheets, chat messages and hand-typed profo
 
 Everything below is real output of the code in this repository, made from the invented sample data in
 [`examples/`](examples). No picture shows a feature that is not built.
+
+**The quote desk: price several lines for one customer, see the margin, and see what stock covers each line.**
+Start it yourself with `node bin/cli.js demo` and open the address it prints.
+
+<a href="docs/images/screen-desk.png"><img src="docs/images/screen-desk.png" alt="tacir-erp quote desk: customer, markup and freight on top, five summary tiles, three priced lines with base, surcharges, cost, offer, line total and a stock badge per line" width="900"></a>
+
+**A quote with its stock reserved: 20 tons from the warehouse, the rest from two ships, each with its ETA.**
+
+<a href="docs/images/screen-quote.png"><img src="docs/images/screen-quote.png" alt="tacir-erp quote page: accepted quote with two lines, document buttons and the lots reserved for it" width="900"></a>
+
+**Stock: in the warehouse, on the water, ordered, promised, and what is still free to sell.**
+
+<a href="docs/images/screen-stock.png"><img src="docs/images/screen-stock.png" alt="tacir-erp stock page: availability per SKU and the list of lots with status, ETA and reservations" width="900"></a>
+
+The three screen pictures are renders of the pages the server sends for the sample data, made without a
+browser window. The screen is plain HTML forms with no scripts, so what you see in your browser is the same page.
 
 **One command, one price, every line of the sum shown:**
 
@@ -103,11 +120,21 @@ The full story: [Why I built this](docs/why-i-built-this.md).
 | **Currencies** | Conversion from a rate sheet *you* supply and date. No silent rate lookups. | [`src/currency.js`](src/currency.js) |
 | **Incoterms 2020** | All eleven rules as data: checks the delivery term on a quote and lists what the seller has to arrange. | [`src/incoterms.js`](src/incoterms.js) |
 | **Document languages** | English and Turkish today. A language is one object in one file. | [`src/i18n.js`](src/i18n.js) |
+| **Web screen** | A local screen on the same functions: quote desk with live stock check, quotes with status and reservations, stock, customers and suppliers, base prices. No scripts, no accounts, this computer only. | [`src/web/`](src/web), [`src/desk.js`](src/desk.js) |
 | **Your data, your files** | Everything is stored as readable JSON in a folder you choose. Back it up, diff it, leave any time. | [`src/store.js`](src/store.js) |
 
-No dependencies. Runs anywhere Node.js 18+ runs. 42 tests, run on Node 18, 20 and 22 on every push.
+No dependencies. Runs anywhere Node.js 18+ runs. 56 tests, run on Node 18, 20 and 22 on every push.
 
 All names, prices, weights, rates and bank details in `examples/` and `docs/samples/` are made up.
+
+## Try the screen in one line
+
+```sh
+git clone https://github.com/orcnaltn/tacir-erp && cd tacir-erp && node bin/cli.js demo
+```
+
+Then open `http://127.0.0.1:8321`. The demo writes made-up sample data into `./tacir-demo` and serves the
+screen from this computer only. Nothing is installed and nothing leaves your machine.
 
 ## A trading day in two minutes
 
@@ -234,10 +261,11 @@ The goal is a complete, open ERP for a 1 to 20 person trading company. Planned, 
 | --- | --- | --- |
 | 0.1 | Pricing from a surcharge table, proforma invoice | done |
 | 0.2 | Quote history, customers and suppliers, stock with goods in transit, commercial invoice, packing list, currencies, Incoterms, Turkish documents | done |
-| 0.3 | Sales orders made from an accepted quote; purchase orders to suppliers; landed cost per lot (freight, duty, insurance spread over the goods) | planned |
-| 0.4 | Shipments: container and bill of lading tracking, document set per shipment, ETA changes flowing to reservations | planned |
-| 0.5 | Receivables and payables: advance and balance payments against a proforma, what is due this week | planned |
-| 0.6 | A small local web screen on top of the same functions | planned |
+| 0.3 | A local web screen: quote desk, quotes, stock, customers and suppliers, price table | done |
+| 0.4 | Sales orders made from an accepted quote; purchase orders to suppliers; landed cost per lot (freight, duty, insurance spread over the goods) | planned |
+| 0.5 | Shipments: container and bill of lading tracking, document set per shipment, ETA changes flowing to reservations | planned |
+| 0.6 | Receivables and payables: advance and balance payments against a proforma, what is due this week | planned |
+| 0.7 | The web screen grows with each stage: orders, shipments and payments get their pages; sign-in for a small team | planned |
 | later | More document languages, PDF output without a browser, import from spreadsheets, multi-user with roles | planned |
 
 Details and the reasoning behind the order: [docs/roadmap.md](docs/roadmap.md). The longer view: [docs/vision.md](docs/vision.md).

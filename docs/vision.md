@@ -42,7 +42,7 @@ The order follows the deal itself:
 3. **Order**: sales orders from accepted quotes, purchase orders, landed cost.
 4. **Ship**: shipments, containers, bills of lading, the full document set.
 5. **Collect**: advances, balances, what is due and overdue.
-6. **See**: a simple local web screen for the people who will never open a terminal.
+6. **See**: a simple local web screen for the people who will never open a terminal. Its first version exists since 0.3.
 
 Each stage is useful by itself. A company can adopt stage 1 on a Monday and still be on its spreadsheets
 for everything else.

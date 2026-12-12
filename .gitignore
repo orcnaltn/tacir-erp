@@ -2,3 +2,4 @@ node_modules/
 tacir-data/
 *.tmp
 .DS_Store
+tacir-demo/

@@ -39,9 +39,19 @@ data, and it carries the rules I learned the hard way at the desk:
 - Nothing gets promised twice.
 - The papers come from the same data, so they can only agree.
 
-To be exact about where things stand: tacir-erp is not yet the system that runs my company day to day.
-It grows out of that system and that workflow, one module at a time, and my aim is for the open project
-to become the one I use myself. I would rather say that plainly than have anyone assume more.
+## What it has done so far
+
+The in-house system has earned its place at my desk. I use it for stock control, for calculating prices
+and for printing proformas, then for the packing list and the commercial invoice, and for keeping track
+of the documents of each deal. A full order cycle, from the first price to the last shipping paper, has
+been completed on it three times: three real orders, taken and carried through while working with it.
+I am not its only user either. Another trader works with it too, and is happy with it.
+
+To be exact about where things stand: that track record belongs to the in-house system, not to the code
+in this repository. tacir-erp is the open version, written fresh, and it is not yet the system that runs
+my company day to day. It grows out of that system and that workflow, one module at a time, and my aim
+is for the open project to become the one I use myself. I would rather say that plainly than have anyone
+assume more.
 
 ## Why open source
 

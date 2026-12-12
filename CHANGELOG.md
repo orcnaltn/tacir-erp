@@ -5,7 +5,8 @@ before 1.0, a minor version may change function signatures.
 
 ## Unreleased
 
-- Docs: "Why I built this", a first-hand note from the maintainer.
+- Docs: "Why I built this", a first-hand note from the maintainer, with the track record of the
+  in-house system the project comes from.
 
 ## 0.2.0 (2026-12-12)
 

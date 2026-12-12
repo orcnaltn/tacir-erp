@@ -32,6 +32,17 @@ that the same 20 tons were promised to two customers.
 
 tacir-erp starts from the trader's desk and works outward: **quote, proforma, stock on the way, shipment.**
 
+### From the maintainer
+
+> I am a trader, not a career software engineer. I run a small metals trading company, and my day is
+> quotes, proformas, stock on the way and shipping papers. I could not find software built for a company
+> my size, so I began building my own system around my own workflow. That system is private, because it
+> holds my company's data. tacir-erp is the open version of what that work taught me: written fresh,
+> with made-up sample data, one tested module at a time. It is not yet what runs my company day to day;
+> the aim is that it becomes exactly that, for me and for every small trader like me.
+
+The full story: [Why I built this](docs/why-i-built-this.md).
+
 ## What works today
 
 | Module | What it does | Code |
@@ -190,7 +201,7 @@ Details and the reasoning behind the order: [docs/roadmap.md](docs/roadmap.md). 
 - [Data formats](docs/data-formats.md): the surcharge table, quote, packing list and rate sheet files
 - [Reference](docs/reference.md): every function and every error code
 - [Architecture](docs/architecture.md): how the code is laid out and why
-- [Vision](docs/vision.md) and [Roadmap](docs/roadmap.md)
+- [Why I built this](docs/why-i-built-this.md), [Vision](docs/vision.md) and [Roadmap](docs/roadmap.md)
 - [FAQ](docs/faq.md)
 - [Changelog](CHANGELOG.md)
 

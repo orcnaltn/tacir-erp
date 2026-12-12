@@ -5,7 +5,7 @@ before 1.0, a minor version may change function signatures.
 
 ## Unreleased
 
-Nothing yet.
+- Docs: "Why I built this", a first-hand note from the maintainer.
 
 ## 0.2.0 (2026-12-12)
 

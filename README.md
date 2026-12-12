@@ -10,9 +10,53 @@ and run the whole business from spreadsheets, chat messages and hand-typed profo
 
 *Tacir* (pronounced *tah-jeer*) is the Turkish word for merchant.
 
-> **Status: early, and honest about it.** The project started in December 2026. The core described under
+> **Status: early, and honest about it.** This open repository was published in December 2026 and grows out of an in-house
+> system in the making since October 2026. The core described under
 > [What works today](#what-works-today) is written, tested and usable from the command line or as a library.
 > Everything under [Roadmap](#roadmap) is planned, not built. There is no web screen yet.
+
+---
+
+## See it
+
+Everything below is real output of the code in this repository, made from the invented sample data in
+[`examples/`](examples). No picture shows a feature that is not built.
+
+**One command, one price, every line of the sum shown:**
+
+<img src="docs/images/terminal-price.png" alt="Terminal: tacir price prints base, thickness surcharge, film, freight, cost and price per ton" width="560">
+
+**The documents of one deal, all from the same data:**
+
+| Proforma invoice | Commercial invoice | Packing list |
+| :---: | :---: | :---: |
+| <a href="docs/images/proforma.png"><img src="docs/images/proforma.png" alt="Sample proforma invoice" width="260"></a> | <a href="docs/images/commercial-invoice.png"><img src="docs/images/commercial-invoice.png" alt="Sample commercial invoice" width="260"></a> | <a href="docs/images/packing-list.png"><img src="docs/images/packing-list.png" alt="Sample packing list" width="260"></a> |
+
+The same proforma in Turkish: [picture](docs/images/proforma-tr.png). The pictures are PDF renders of the
+HTML files in [`docs/samples/`](docs/samples); open those in a browser to see the documents themselves.
+
+**A deal at the desk: stock comes in, a quote goes out, goods get reserved, a late acceptance is refused:**
+
+<img src="docs/images/terminal-deal.png" alt="Terminal session: stock lots added, quote created and sent, 25 tons reserved across warehouse and goods in transit, expired quote refused" width="760">
+
+**The order cycle, and how much of it exists today:**
+
+```mermaid
+flowchart LR
+    A[Price request] --> B[Price from<br>surcharge table]
+    B --> C[Quote and<br>proforma]
+    C --> D[Stock check and<br>reservation]
+    D --> E[Sales and<br>purchase orders]
+    E --> F[Shipment<br>tracking]
+    F --> G[Commercial invoice<br>and packing list]
+    G --> H[Payments]
+    classDef built fill:#d8f3dc,stroke:#2d6a4f,color:#1b4332
+    classDef planned fill:#f1f1f1,stroke:#999,color:#555,stroke-dasharray: 4 3
+    class A,B,C,D,G built
+    class E,F,H planned
+```
+
+Green boxes work today. Dashed grey boxes are planned, see the [Roadmap](#roadmap).
 
 ---
 

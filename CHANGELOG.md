@@ -5,6 +5,8 @@ before 1.0, a minor version may change function signatures.
 
 ## Unreleased
 
+- Docs: pictures of real output on the home page (price calculation, a deal in the terminal, proforma,
+  commercial invoice, packing list) and an order cycle diagram that marks what is built and what is planned.
 - Docs: "Why I built this", a first-hand note from the maintainer, with the track record of the
   in-house system the project comes from.
 
